@@ -1,0 +1,84 @@
+Troubleshooting
+
+1. NameError: name 'base_rows' is not defined
+
+File "C:\python\streamlit\posapp.py", line 52, in <module>
+    all_rows = base_rows + st.session_state.pos_orders
+               ^^^^^^^^^
+2.
+TypeError: can only concatenate str (not "list") to str
+Traceback:
+File "C:\python\streamlit\posapp.py", line 52, in <module>
+    all_rows = base_rows + st.session_state.pos_orders
+               ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+base_rows = [] 빈 리스트로 받기
+base_rows = parse_sales(uploaded.getvalue()) 
+
+3. 
+AttributeError: 'function' object has no attribute 'header'
+Traceback:
+File "C:\python\streamlit\posapp.py", line 74, in <module>
+
+ left.st.header("상세 거래 내역")
+    ^^^^^^^^^^^^^^
+ left, right = st.columns([1.2,1])
+
+  ->  st.header("상세 거래 내역") left.이런건 안 됨
+    
+
+4.
+streamlit.errors.StreamlitInvalidLayoutContextError: st.form_submit_button() must be used inside an st.form().
+
+For more information, refer to the documentation for forms.
+
+Traceback:
+File "C:\python\streamlit\posapp.py", line 96, in <module>
+    summitted = st.form_submit_button("주문 추가")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+5.
+File "C:\python\streamlit\posapp.py", line 89
+      with st.form("pos_form", clear_on_submit = True)
+                                                      ^
+SyntaxError: expected ':' 
+
+with st.form("pos_form", clear_on_submit = True):  :이걸 빼먹음
+
+6. TypeError: argument of type 'NoneType' is not iterable
+Traceback:
+File "C:\python\streamlit\posapp.py", line 120, in <module>
+    if "총매출" in prompt or "매출" in prompt:
+      ^^^^^^^^^^^^^^^
+
+st.session_state.messages.append({"role": "assistant", "content" : reply}) 
+
+if prompt in ["총매출", "매출" ] :  이렇게 in으로 넣으니까 성공
+
+7. 
+
+AttributeError: 'list' object has no attribute 'decode'
+Traceback:
+File "C:\python\streamlit\posapp.py", line 39, in <module>
+    rows =parse_sales(base_rows)
+          ^^^^^^^^^^^^^^^^^^^^^^
+File "C:\python\streamlit\common.py", line 10, in parse_sales
+    text = raw.decode('utf-8-sig')
+           ^^^^^^^^^^
+try :
+        rows = parse_sales(uploaded.getvalue())
+
+try 구문에 중복 코드 작성한 문제였음
+
+8. 
+Traceback:
+File "C:\python\streamlit\posapp.py", line 158, in <module>
+    df["consume"] = df["quantity"] * df["price"]
+                    ~~^^^^^^^^^^^^
+File "C:\python\.venv\Lib\site-packages\pandas\core\frame.py", line 4330, in __getitem__
+    indexer = self.columns.get_loc(key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+File "C:\python\.venv\Lib\site-packages\pandas\core\indexes\range.py", line 549, in get_loc
+    raise KeyError(key)
+
+
+
